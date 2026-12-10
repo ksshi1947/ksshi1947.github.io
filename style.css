@@ -540,3 +540,162 @@ footer { background: #0f2b5c; color: #94a3b8; text-align: center; padding: 30px 
         margin-left: auto !important;
     }
 }
+
+
+
+/* ==========================================
+   お持ち込みのご案内 ＆ 新着情報（PC横並び）
+   ========================================== */
+.info-row-wrapper {
+    background: #f8fafc;
+    padding: 60px 0;
+}
+
+/* スマホ時（デフォルト）：縦並び */
+.info-row-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* お持ち込みのご案内カード */
+.visit-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.visit-title {
+    font-size: 1.15rem;
+    color: #0f172a;
+    margin-bottom: 20px;
+    font-weight: bold;
+    border: none;
+    padding: 0;
+}
+
+.visit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    font-weight: bold;
+    padding: 13px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+
+.visit-btn:hover {
+    background: #f1f5f9;
+}
+
+/* 新着情報枠 */
+#news-section .section-title {
+    margin-bottom: 20px;
+}
+
+.news-frame {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.news-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    gap: 20px;
+}
+
+.news-date {
+    color: #64748b;
+    font-weight: bold;
+    min-width: 100px;
+}
+
+.news-text {
+    color: var(--dark-color);
+}
+
+.news-more {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.news-more a {
+    color: var(--secondary-color);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* PC画面（768px以上）のときだけ横並びにする */
+@media (min-width: 768px) {
+    .info-row-inner {
+        flex-direction: row;
+        align-items: stretch; /* 高さを揃える */
+        gap: 30px;
+    }
+
+    /* 左側（お持ち込み案内）と右側（新着情報）の幅の比率 */
+    #visit-guide {
+        flex: 4; /* 約40%の幅 */
+        display: flex;
+    }
+    .visit-card {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* 中身を上下中央に配置 */
+    }
+
+    #news-section {
+        flex: 6; /* 約60%の幅 */
+        display: flex;
+        flex-direction: column;
+    }
+    .news-frame {
+        flex: 1; /* 残りの高さいっぱいに広げる */
+text-align: center;
+    }
+}
+
+/* PC画面（768px以上）のときだけ横並びにする */
+@media (min-width: 768px) {
+    .info-row-inner {
+        flex-direction: row;
+        align-items: stretch; /* 高さを揃える */
+        gap: 30px;
+    }
+
+    /* 左右の横幅を均等（1:1）にする */
+    #visit-guide {
+        flex: 1;
+        display: flex;
+    }
+    .visit-card {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* 中身を上下中央に配置 */
+    }
+
+    #news-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .news-frame {
+        flex: 1; /* 高さを揃える */
+        width: 100%;
+    }
+}
